@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>童年时光机 · 六一限定穿越游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-decoration">
+        <div class="floating-cloud cloud-1"></div>
+        <div class="floating-cloud cloud-2"></div>
+        <div class="floating-cloud cloud-3"></div>
+        <div class="lotus-flower lotus-1">🪷</div>
+        <div class="lotus-flower lotus-2">🪷</div>
+        <div class="lotus-flower lotus-3">🪷</div>
+        <div class="star star-1">⭐</div>
+        <div class="star star-2">✨</div>
+        <div class="star star-3">🌟</div>
+    </div>
+
+    <div class="container">
+        <!-- 开场动画 -->
+        <div id="intro" class="screen active">
+            <div class="intro-content">
+                <div class="intro-header">
+                    <h1 class="game-title">🌾 童年时光机</h1>
+                    <p class="game-subtitle">六一限定穿越游戏</p>
+                </div>
+                
+                <div class="terminal-box">
+                    <div class="terminal-header">
+                        <div class="terminal-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="terminal-title">system.exe</span>
+                    </div>
+                    <div class="terminal-content">
+                        <div class="typing-text">📟 滴——系统启动中……</div>
+                        <div class="typing-text">检测到玩家身份：久美同学</div>
+                        <div class="typing-text">出生年份：1962</div>
+                        <div class="typing-text">籍贯：山东·济宁·微山·鲁桥</div>
+                        <div class="warning-line">⚠️ 六一儿童节限时穿越回童年系统已开启！</div>
+                        <div class="warning-line">⚠️ 本系统仅限60年代出生的微山湖边老住户使用，请如实作答，否则时光机将偏离航线。</div>
+                        <div class="warning-line">⚠️ 鲁桥特别提示：您是从那个年代过来的，湖里的苦和乐都尝过，时光机恭候多时。</div>
+                    </div>
+                </div>
+                
+                <button id="startBtn" class="btn btn-primary glow-effect">准备好了吗？我们出发！🚀</button>
+                
+                <div class="intro-footer">
+                    <p>✦ 微山湖的风正在等你 ✦</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第1站：时光坐标 -->
+        <div id="station1" class="screen">
+            <div class="station-container">
+                <div class="station-header">
+                    <div class="station-icon-wrapper">🕹️</div>
+                    <div class="station-info">
+                        <h2 class="station-title">第1站：时光坐标</h2>
+                        <p class="station-subtitle">选择你想回到的童年年龄</p>
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <p class="story-text">久美同学，六一穿越回童年系统开启——</p>
+                    <p class="story-text highlight">你最想回到几岁？</p>
+                    
+                    <div class="age-grid">
+                        <button class="age-card" data-age="5-6">
+                            <div class="age-number">5-6</div>
+                            <div class="age-label">岁</div>
+                            <div class="age-preview">蹒跚学步</div>
+                        </button>
+                        <button class="age-card" data-age="7-8">
+                            <div class="age-number">7-8</div>
+                            <div class="age-label">岁</div>
+                            <div class="age-preview">初入学堂</div>
+                        </button>
+                        <button class="age-card" data-age="9-10">
+                            <div class="age-number">9-10</div>
+                            <div class="age-label">岁</div>
+                            <div class="age-preview">懂事之年</div>
+                        </button>
+                        <button class="age-card" data-age="11-13">
+                            <div class="age-number">11-13</div>
+                            <div class="age-label">岁</div>
+                            <div class="age-preview">豆蔻年华</div>
+                        </button>
+                    </div>
+                    
+                    <div id="ageResult" class="result-card hidden">
+                        <div class="result-icon">✨</div>
+                        <div class="result-text"></div>
+                        <div class="result-badge">✅ 时光机降落成功！</div>
+                    </div>
+                    
+                    <button id="station1Next" class="btn btn-primary hidden">继续前往第2站 →</button>
+                    <button id="station1Back" class="btn btn-back">← 返回开场</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第2站：放学后的江湖 -->
+        <div id="station2" class="screen">
+            <div class="station-container">
+                <div class="station-header">
+                    <div class="station-icon-wrapper">🕹️</div>
+                    <div class="station-info">
+                        <h2 class="station-title">第2站：放学后的江湖</h2>
+                        <p class="station-subtitle">那个年代的孩子，放学就是干活——但活里有乐</p>
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <p class="story-text">你最常干的是哪样？</p>
+                    
+                    <div class="option-list">
+                        <button class="option-card" data-option="A">
+                            <span class="option-emoji">🪷</span>
+                            <div class="option-content">
+                                <h3>湖边捞菱角/摘莲蓬/挖藕</h3>
+                                <p>干活偷吃一把的快乐</p>
+                            </div>
+                            <span class="option-arrow">→</span>
+                        </button>
+                        <button class="option-card" data-option="B">
+                            <span class="option-emoji">🌾</span>
+                            <div class="option-content">
+                                <h3>割草/拾柴火</h3>
+                                <p>背个小筐满地头跑，其实偷空玩了半天</p>
+                            </div>
+                            <span class="option-arrow">→</span>
+                        </button>
+                        <button class="option-card" data-option="C">
+                            <span class="option-emoji">👶</span>
+                            <div class="option-content">
+                                <h3>帮妈做饭/带弟妹</h3>
+                                <p>踩着板凳够灶台，抱着弟弟写作业</p>
+                            </div>
+                            <span class="option-arrow">→</span>
+                        </button>
+                        <button class="option-card" data-option="D">
+                            <span class="option-emoji">🧵</span>
+                            <div class="option-content">
+                                <h3>纳鞋底/做布鞋/补衣服</h3>
+                                <p>女孩子的手艺，从小学起</p>
+                            </div>
+                            <span class="option-arrow">→</span>
+                        </button>
+                        <button class="option-card" data-option="E">
+                            <span class="option-emoji">🤸</span>
+                            <div class="option-content">
+                                <h3>玩！就是玩！</h3>
+                                <p>跳皮筋/丢沙包/抓子儿，偷空也要玩</p>
+                            </div>
+                            <span class="option-arrow">→</span>
+                        </button>
+                    </div>
+                    
+                    <div id="station2Sub" class="sub-question hidden"></div>
+                    <button id="station2Next" class="btn btn-primary hidden">继续前往第3站 →</button>
+                    <button id="station2Back" class="btn btn-back">← 返回第1站</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第3站：年代味道 -->
+        <div id="station3" class="screen">
+            <div class="station-container">
+                <div class="station-header">
+                    <div class="station-icon-wrapper">🕹️</div>
+                    <div class="station-info">
+                        <h2 class="station-title">第3站：年代味道</h2>
+                        <p class="station-subtitle">时光机检测到味觉记忆库！正在解锁——</p>
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <p class="story-text">那个年代吃的不多，但每一样都记得清清楚楚——</p>
+                    
+                    <div id="tasteQuestion1">
+                        <p class="question-title">🍽️ 问题1：小时候最馋哪口？</p>
+                        <div class="food-options">
+                            <button class="food-card" data-taste="A">
+                                <span class="food-emoji">🥖</span>
+                                <span class="food-name">玉米面饼子/窝头</span>
+                                <span class="food-desc">天天吃吃到怕，但现在反而想了</span>
+                            </button>
+                            <button class="food-card" data-taste="B">
+                                <span class="food-emoji">🍠</span>
+                                <span class="food-name">红薯/地瓜干</span>
+                                <span class="food-desc">晒干了嚼着甜，上学兜里揣两块</span>
+                            </button>
+                            <button class="food-card" data-taste="C">
+                                <span class="food-emoji">🐟</span>
+                                <span class="food-name">微山湖的鱼</span>
+                                <span class="food-desc">自家打的不要钱，过年才炸</span>
+                            </button>
+                            <button class="food-card" data-taste="D">
+                                <span class="food-emoji">🥚</span>
+                                <span class="food-name">咸鸭蛋/咸菜</span>
+                                <span class="food-desc">一个咸鸭蛋配三碗粥</span>
+                            </button>
+                            <button class="food-card" data-taste="E">
+                                <span class="food-emoji">🍲</span>
+                                <span class="food-name">贴饼子熬小鱼</span>
+                                <span class="food-desc">锅边贴玉米饼子，锅底熬小鱼</span>
+                            </button>
+                            <button class="food-card" data-taste="F">
+                                <span class="food-emoji">🎉</span>
+                                <span class="food-name">过年才能吃上的</span>
+                                <span class="food-desc">炸丸子/炖肉/白面饺子</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="tasteQuestion2" class="hidden">
+                        <div class="success-badge">📟 味觉锚点锁定！</div>
+                        <p class="question-title">🎆 问题2：你家那时候过年最期待的是啥？</p>
+                        <div class="food-options">
+                            <button class="food-card" data-newyear="A">
+                                <span class="food-emoji">🥟</span>
+                                <span class="food-name">吃顿白面饺子/肉</span>
+                                <span class="food-desc">平时吃不上，过年才能放开了吃</span>
+                            </button>
+                            <button class="food-card" data-newyear="B">
+                                <span class="food-emoji">👔</span>
+                                <span class="food-name">穿新衣裳</span>
+                                <span class="food-desc">一年就做一身新的，高兴得年三十都不脱</span>
+                            </button>
+                            <button class="food-card" data-newyear="C">
+                                <span class="food-emoji">🧨</span>
+                                <span class="food-name">放鞭炮</span>
+                                <span class="food-desc">一挂鞭拆开放，一个一个点着扔</span>
+                            </button>
+                            <button class="food-card" data-newyear="D">
+                                <span class="food-emoji">👨👩👧👦</span>
+                                <span class="food-name">走亲戚</span>
+                                <span class="food-desc">七大姑八大姨家串门，兜里塞满花生瓜子</span>
+                            </button>
+                            <button class="food-card" data-newyear="E">
+                                <span class="food-emoji">💰</span>
+                                <span class="food-name">压岁钱</span>
+                                <span class="food-desc">几毛钱就高兴坏了，转头就被妈收走"替你存着"</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="tasteResult" class="result-card hidden"></div>
+                    <button id="station3Next" class="btn btn-primary hidden">继续前往第4站 →</button>
+                    <button id="station3Back" class="btn btn-back">← 返回第2站</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第4站：年代声音 -->
+        <div id="station4" class="screen">
+            <div class="station-container">
+                <div class="station-header">
+                    <div class="station-icon-wrapper">🕹️</div>
+                    <div class="station-info">
+                        <h2 class="station-title">第4站：年代声音</h2>
+                        <p class="station-subtitle">时光机捕获到5段来自60-70年代鲁桥的声音信号，请辨认——</p>
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <div id="soundQuestions">
+                        <div class="sound-card active" data-sound="1">
+                            <div class="sound-number">01</div>
+                            <div class="sound-content">
+                                <div class="sound-hint-wrapper">
+                                    <p class="sound-hint">"当当当——"</p>
+                                    <button class="play-sound-btn" data-sound="bell">🔊 播放声音</button>
+                                </div>
+                                <p class="sound-question">这是什么声音？</p>
+                                <div class="sound-options">
+                                    <button class="sound-option-btn" data-answer="A">学校上课铃</button>
+                                    <button class="sound-option-btn" data-answer="B">大队部钟声</button>
+                                    <button class="sound-option-btn" data-answer="C">敲锣通知</button>
+                                    <button class="sound-option-btn" data-answer="D">卖货郎铃铛</button>
+                                </div>
+                                <div id="sound1Result" class="answer-result hidden"></div>
+                            </div>
+                        </div>
+                        <div class="sound-card" data-sound="2">
+                            <div class="sound-number">02</div>
+                            <div class="sound-content">
+                                <div class="sound-hint-wrapper">
+                                    <p class="sound-hint">"东方红，太阳升——"</p>
+                                    <button class="play-sound-btn" data-sound="dongfanghong">🔊 播放声音</button>
+                                </div>
+                                <p class="sound-question">这是什么声音？</p>
+                                <div class="sound-options">
+                                    <button class="sound-option-btn" data-answer="A">《东方红》歌曲</button>
+                                    <button class="sound-option-btn" data-answer="B">国歌</button>
+                                    <button class="sound-option-btn" data-answer="C">国际歌</button>
+                                    <button class="sound-option-btn" data-answer="D">少先队队歌</button>
+                                </div>
+                                <div id="sound2Result" class="answer-result hidden"></div>
+                            </div>
+                        </div>
+                        <div class="sound-card" data-sound="3">
+                            <div class="sound-number">03</div>
+                            <div class="sound-content">
+                                <div class="sound-hint-wrapper">
+                                    <p class="sound-hint">"沙家浜——"</p>
+                                    <button class="play-sound-btn" data-sound="shajiabang">🔊 播放声音</button>
+                                </div>
+                                <p class="sound-question">这是什么声音？</p>
+                                <div class="sound-options">
+                                    <button class="sound-option-btn" data-answer="A">京剧《沙家浜》</button>
+                                    <button class="sound-option-btn" data-answer="B">京剧《红灯记》</button>
+                                    <button class="sound-option-btn" data-answer="C">京剧《智取威虎山》</button>
+                                    <button class="sound-option-btn" data-answer="D">歌剧《白毛女》</button>
+                                </div>
+                                <div id="sound3Result" class="answer-result hidden"></div>
+                            </div>
+                        </div>
+                        <div class="sound-card" data-sound="4">
+                            <div class="sound-number">04</div>
+                            <div class="sound-content">
+                                <div class="sound-hint-wrapper">
+                                    <p class="sound-hint">"呜——"（远处传来……）</p>
+                                    <button class="play-sound-btn" data-sound="train">🔊 播放声音</button>
+                                </div>
+                                <p class="sound-question">这是什么声音？</p>
+                                <div class="sound-options">
+                                    <button class="sound-option-btn" data-answer="A">火车鸣笛</button>
+                                    <button class="sound-option-btn" data-answer="B">轮船汽笛</button>
+                                    <button class="sound-option-btn" data-answer="C">拖拉机声音</button>
+                                    <button class="sound-option-btn" data-answer="D">汽车喇叭</button>
+                                </div>
+                                <div id="sound4Result" class="answer-result hidden"></div>
+                            </div>
+                        </div>
+                        <div class="sound-card" data-sound="5">
+                            <div class="sound-number">05</div>
+                            <div class="sound-content">
+                                <div class="sound-hint-wrapper">
+                                    <p class="sound-hint">"呱——呱——" + "知了——知了——"</p>
+                                    <button class="play-sound-btn" data-sound="summer">🔊 播放声音</button>
+                                </div>
+                                <p class="sound-question">这是什么声音？</p>
+                                <div class="sound-options">
+                                    <button class="sound-option-btn" data-answer="A">夏天夜晚的声音</button>
+                                    <button class="sound-option-btn" data-answer="B">春天早晨的声音</button>
+                                    <button class="sound-option-btn" data-answer="C">秋天傍晚的声音</button>
+                                    <button class="sound-option-btn" data-answer="D">冬天午后的声音</button>
+                                </div>
+                                <div id="sound5Result" class="answer-result hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="soundFinalResult" class="result-card hidden"></div>
+                    <button id="station4Next" class="btn btn-primary hidden">继续前往第5站 →</button>
+                    <button id="station4Back" class="btn btn-back">← 返回第3站</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第5站：记忆地图 -->
+        <div id="station5" class="screen">
+            <div class="station-container">
+                <div class="station-header">
+                    <div class="station-icon-wrapper">🕹️</div>
+                    <div class="station-info">
+                        <h2 class="station-title">第5站：记忆地图</h2>
+                        <p class="station-subtitle">时光机扫描到你的地理记忆库——</p>
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <div id="mapQuestion1">
+                        <p class="question-title">📍 问题1：那个年代你最多去/最想去的地方是？</p>
+                        <div class="place-options">
+                            <button class="place-card" data-map="A">
+                                <span class="place-emoji">🌊</span>
+                                <span class="place-name">微山湖边/码头</span>
+                                <span class="place-desc">你家靠湖吃饭，湖就是命根子</span>
+                            </button>
+                            <button class="place-card" data-map="B">
+                                <span class="place-emoji">🏟️</span>
+                                <span class="place-name">生产队场院/打谷场</span>
+                                <span class="place-desc">白天干活，晚上放露天电影</span>
+                            </button>
+                            <button class="place-card" data-map="C">
+                                <span class="place-emoji">🏪</span>
+                                <span class="place-name">大队部/合作社</span>
+                                <span class="place-desc">买东西要票要证，打酱油最高兴</span>
+                            </button>
+                            <button class="place-card" data-map="D">
+                                <span class="place-emoji">🛒</span>
+                                <span class="place-name">鲁桥集市/赶会</span>
+                                <span class="place-desc">人山人海，啥都卖，最盼着跟大人去赶集</span>
+                            </button>
+                            <button class="place-card" data-map="E">
+                                <span class="place-emoji">🚂</span>
+                                <span class="place-name">铁道边</span>
+                                <span class="place-desc">看火车！数车厢！蒸汽机车喷着白烟</span>
+                            </button>
+                            <button class="place-card" data-map="F">
+                                <span class="place-emoji">🏫</span>
+                                <span class="place-name">学校</span>
+                                <span class="place-desc">那个年代上学也不容易，你最珍惜</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="mapQuestion2" class="hidden">
+                        <div class="success-badge">✅ 地标已锁定！</div>
+                        <p class="question-title">🍃 问题2：微山湖的四季，你最深的记忆是哪个场景？</p>
+                        <div class="season-options">
+                            <button class="season-card" data-season="A">
+                                <span class="season-emoji">🌸</span>
+                                <span class="season-name">春天</span>
+                                <span class="season-desc">湖水解冻，芦苇冒芽，大人修船织网</span>
+                            </button>
+                            <button class="season-card" data-season="B">
+                                <span class="season-emoji">☀️</span>
+                                <span class="season-name">夏天</span>
+                                <span class="season-desc">湖里泡着不回来！摘莲蓬捞菱角</span>
+                            </button>
+                            <button class="season-card" data-season="C">
+                                <span class="season-emoji">🍂</span>
+                                <span class="season-name">秋天</span>
+                                <span class="season-desc">收藕的季节！满湖金黄，丰收喜悦</span>
+                            </button>
+                            <button class="season-card" data-season="D">
+                                <span class="season-emoji">❄️</span>
+                                <span class="season-name">冬天</span>
+                                <span class="season-desc">湖面结冰，踩冰玩耍，棉袄就一件</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="mapResult" class="result-card hidden"></div>
+                    <button id="station5Next" class="btn btn-primary hidden">继续前往第6站 →</button>
+                    <button id="station5Back" class="btn btn-back">← 返回第4站</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第6站：英雄帖 -->
+        <div id="station6" class="screen">
+            <div class="station-container">
+                <div class="station-header">
+                    <div class="station-icon-wrapper">🕹️</div>
+                    <div class="station-info">
+                        <h2 class="station-title">第6站：英雄帖</h2>
+                        <p class="station-subtitle">时光机即将返程，最后一个坐标需要校准——</p>
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <p class="story-text">那个年代，你心里最了不起的人是谁？</p>
+                    
+                    <div class="hero-options">
+                        <button class="hero-card" data-hero="1">
+                            <span class="hero-emoji">👩</span>
+                            <div class="hero-content">
+                                <h3>妈</h3>
+                                <p>一个人操持全家吃穿，又能干又硬撑，从没听她喊过累</p>
+                            </div>
+                        </button>
+                        <button class="hero-card" data-hero="2">
+                            <span class="hero-emoji">👨</span>
+                            <div class="hero-content">
+                                <h3>爸</h3>
+                                <p>起早贪黑下湖干活，回来还给孩子讲故事，话不多但顶事</p>
+                            </div>
+                        </button>
+                        <button class="hero-card" data-hero="3">
+                            <span class="hero-emoji">👵</span>
+                            <div class="hero-content">
+                                <h3>奶奶</h3>
+                                <p>她啥都会——接生、看病、做酱、腌菜，是整个家族的定海神针</p>
+                            </div>
+                        </button>
+                        <button class="hero-card" data-hero="4">
+                            <span class="hero-emoji">🎖️</span>
+                            <div class="hero-content">
+                                <h3>铁道游击队/刘洪</h3>
+                                <p>咱家门口的真英雄！从小听大人讲，后来有电影更觉得了不起</p>
+                            </div>
+                        </button>
+                        <button class="hero-card" data-hero="5">
+                            <span class="hero-emoji">🎭</span>
+                            <div class="hero-content">
+                                <h3>样板戏里的英雄</h3>
+                                <p>李玉和、阿庆嫂、杨子荣……那个年代的女孩子也想当英雄</p>
+                            </div>
+                        </button>
+                        <button class="hero-card other-hero" data-hero="6">
+                            <span class="hero-emoji">💭</span>
+                            <div class="hero-content">
+                                <h3>其他</h3>
+                                <p>请告诉我你心中的英雄是谁</p>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <input type="text" id="heroOtherInput" class="answer-input hidden" placeholder="请输入你心中的英雄">
+                    <div id="heroResult" class="result-card hidden"></div>
+                    <button id="station6Next" class="btn btn-primary hidden">生成穿越档案 →</button>
+                    <button id="station6Back" class="btn btn-back">← 返回第5站</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 终点站：时光机返程 -->
+        <div id="final" class="screen">
+            <div class="station-container final-container">
+                <div class="station-header">
+                    <div class="station-icon-wrapper">📟</div>
+                    <div class="station-info">
+                        <h2 class="station-title">终点站 · 时光机返程</h2>
+                        <p class="station-subtitle">所有坐标已校准完毕！</p>
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <div class="archive-container">
+                        <div class="archive-header">
+                            <span class="archive-line">━━━━━━━━━━━━━━━━━━━━━━━</span>
+                            <h3 class="archive-title">📂 时空管理局 · 机密档案</h3>
+                            <span class="archive-line">━━━━━━━━━━━━━━━━━━━━━━━</span>
+                        </div>
+                        
+                        <div class="archive-content">
+                            <div class="archive-row">
+                                <span class="archive-label">姓名</span>
+                                <span class="archive-value">久美同学</span>
+                            </div>
+                            <div class="archive-row">
+                                <span class="archive-label">穿越目标</span>
+                                <span class="archive-value" id="archiveAge"></span>
+                            </div>
+                            <div class="archive-row">
+                                <span class="archive-label">降落地点</span>
+                                <span class="archive-value" id="archiveYear"></span>
+                            </div>
+                            <div class="archive-row">
+                                <span class="archive-label">课间/放学身份</span>
+                                <span class="archive-value" id="archiveIdentity"></span>
+                            </div>
+                            <div class="archive-row">
+                                <span class="archive-label">年代味道</span>
+                                <span class="archive-value" id="archiveTaste"></span>
+                            </div>
+                            <div class="archive-row">
+                                <span class="archive-label">声音密码</span>
+                                <span class="archive-value">答对 <span id="archiveSound"></span>/5</span>
+                            </div>
+                            <div class="archive-row">
+                                <span class="archive-label">鲁桥地标</span>
+                                <span class="archive-value" id="archiveLandmark"></span>
+                            </div>
+                            <div class="archive-row">
+                                <span class="archive-label">四季画面</span>
+                                <span class="archive-value" id="archiveSeason"></span>
+                            </div>
+                            <div class="archive-row">
+                                <span class="archive-label">心中的英雄</span>
+                                <span class="archive-value" id="archiveHero"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="archive-footer">
+                            <div class="archive-rating">⭐⭐⭐⭐⭐</div>
+                            <div class="archive-badge">纯正60年代微山湖边闺女</div>
+                            <span class="archive-line">━━━━━━━━━━━━━━━━━━━━━━━</span>
+                        </div>
+                    </div>
+                    
+                    <div class="final-message">
+                        <p class="message-text">时光机只能回到记忆里。</p>
+                        <p class="message-text">那个年代苦吗？苦。红薯面窝头吃了不知道多少顿，棉袄就一件穿一冬天，手冻裂了抹点蛤蜊油接着干活。</p>
+                        <p class="message-text">但那个年代也有甜。湖里捞的菱角比现在的水果甜，露天电影比现在的手机好看，过年穿新衣裳高兴得晚上不脱，一块糖能甜到心里去。</p>
+                        <p class="message-text">那时候的快乐不贵——一个沙包、一把石子、湖边的蛙声、院子里的星星，就够了。</p>
+                        <p class="message-text">微山湖还是那个湖，芦苇年年长，荷花年年开。只是当年那个背着弟弟写作业、踩着板凳够灶台、湖边捞菱角偷吃一把的小闺女，已经走了很远很远的路。</p>
+                        <p class="celebration">六一快乐。</p>
+                        <p class="celebration">不管多少岁，你永远有资格过儿童节。 🎈</p>
+                    </div>
+                    
+                    <button id="restartBtn" class="btn btn-primary">再来一次穿越之旅</button>
+                    <button id="finalBack" class="btn btn-back">← 返回第6站</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
